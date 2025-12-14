@@ -1,0 +1,85 @@
+NAME OF THE EXPERIMENT:Creating a child process and allow the parent to display  ‘parent’.
+AIM: Write a C program to create a child process and allow the parent to display ‘parent’  and the child to display ‘child’ on the screen.
+ALGORITHM:
+Step 1: Start the main function
+Step 2: call the fork() function to create a child process fork function returns 2  values
+Step 3:which returns 0 to child process
+Step 4:which returns process id to the parent process
+Step 5:stop
+
+Source Code:
+include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+int global=10;
+int main()
+{
+int local=20;
+pid_t pid;
+printf("before fork\n");
+printf("pid=%d,global=%d,local=%d\n",getpid(),global,local);
+pid=fork();
+if(pid<0)
+printf("failed to create child");
+else if(pid==0)
+{
+printf("after fork\n");
+global++;
+local++;
+}
+else if(pid>0)
+sleep(2);
+printf("cid=%d,global=%d,local=%d\n",getpid(),global,local);
+exit(0);
+}
+
+
+Output:
+[latha@localhost ~]$ cc week16.c
+[latha@localhost ~]$ ./a.out
+before fork
+pid=3005,global=10,local=20
+after fork
+cid=3006,global=11,local=21
+cid=3005,global=10,local=20
+
+
+
+
+IF NO GCC:
+✅ SOLUTION (ONE-TIME SETUP)
+Step 1️⃣ Update package list
+sudo apt update
+
+Step 2️⃣ Install C compiler
+sudo apt install gcc
+
+
+👉 This installs: gcc cc required libraries
+
+✔ One-time installation only
+
+Step 3️⃣ Verify installation
+gcc --version
+or
+cc --version
+
+If version shows → compiler is ready ✅
+
+▶️ RUN YOUR PROGRAM AGAIN
+Step 4️⃣ Compile the program
+gcc fork.c
+✔ This creates an executable file named a.out
+
+Step 5️⃣ Execute the program
+./a.out
+
+✅ EXPECTED OUTPUT
+before fork
+pid=XXXX, global=10, local=20
+after fork
+cid=YYYY, global=11, local=21
+cid=XXXX, global=10, local=20
+
+(PID values will differ each time)
